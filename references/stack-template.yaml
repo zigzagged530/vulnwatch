@@ -1,0 +1,51 @@
+# VulnWatch — modèle de fichier de stack (OPTIONNEL)
+#
+# Ce fichier permet au skill de dire si une CVE touche VOTRE stack (B1).
+# Il est facultatif : sans lui, les bulletins et le radar sont produits normalement
+# et la section « Stack impact » indique « Not assessed (no stack file provided) ».
+#
+# Copiez ce fichier, remplacez les outils d'exemple par les vôtres et joignez-le à la conversation.
+# Les valeurs ci-dessous sont FICTIVES et servent d'illustration.
+#
+# Confidentialité : n'y mettez ni nom d'hôte, ni adresse IP, ni nom de personne.
+# Le skill ne cite dans ses livrables que la catégorie, le produit et la version.
+
+# Profil sectoriel (facultatif). Voir sector-profiles.md. Défaut : generic.
+sector:
+  id: retail
+  label: "Exemplia Stores (fictional retail chain)"
+
+tools:
+  # Identifiant libre, en minuscules
+  web_gateway:
+    display_name: "Example Reverse Proxy"      # Nom affiché dans le bulletin
+    vendor: "examplesoft"                      # Éditeur, tel qu'il apparaît dans le CPE (cpe:2.3:a:<vendor>:<product>:...)
+    product: "reverse_proxy"                   # Produit, tel qu'il apparaît dans le CPE
+    aliases: ["ExampleProxy", "EXP"]           # Autres noms rencontrés dans les avis de sécurité
+    version: "4.2.1"                           # Version déployée (une seule, la plus ancienne si plusieurs)
+    category: "Network edge"
+    domains: ["cloud_identity"]                # Domaines du profil sectoriel portés par cet outil
+    exposure: "internet"                       # internet | internal | isolated
+    doc_url: "https://docs.example.com/reverse-proxy"
+
+  pos_backend:
+    display_name: "Example POS Server"
+    vendor: "example_pos_vendor"
+    product: "pos_server"
+    aliases: []
+    version: "11.0.3"
+    category: "Point of sale"
+    domains: ["pos", "payment_pci"]
+    exposure: "internal"
+    doc_url: "https://docs.example.com/pos-server"
+
+  java_logging:
+    display_name: "Apache Log4j (embedded in in-house apps)"
+    vendor: "apache"
+    product: "log4j"
+    aliases: ["log4j2", "log4j-core"]
+    version: "2.17.1"
+    category: "Application library"
+    domains: ["cloud_identity"]
+    exposure: "internet"
+    doc_url: "https://logging.apache.org/log4j/2.x/"
